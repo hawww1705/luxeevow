@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -19,6 +20,7 @@ const navLinks = [
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,12 +35,44 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
+  const getLinkHref = (link: typeof navLinks[0]) => {
+    if (link.name === "Portfolio") {
+      return "/portfolio";
+    }
+    if (pathname === "/portfolio") {
+      if (link.name === "Home") return "/";
+      return `/${link.href}`;
+    }
+    return link.href;
+  };
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, link: typeof navLinks[0]) => {
     setIsMobileMenuOpen(false);
-    const targetElement = document.querySelector(href);
+
+    if (pathname === "/portfolio" && link.name === "Portfolio") {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+      return;
+    }
+
+    if (pathname === "/portfolio") {
+      // Let standard browser link navigation take over to return to /#hash
+      return;
+    }
+
+    if (link.name === "Portfolio") {
+      // Let standard link navigation go to /portfolio page
+      return;
+    }
+
+    // Otherwise, smooth scroll on home page
+    e.preventDefault();
+    const targetElement = document.querySelector(link.href);
     if (targetElement) {
-      const offset = 80; // height of the navbar
+      const offset = 80;
       const elementPosition = targetElement.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - offset;
 
@@ -61,8 +95,8 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           {/* Logo */}
           <a
-            href="#home"
-            onClick={(e) => handleLinkClick(e, "#home")}
+            href={pathname === "/portfolio" ? "/" : "#home"}
+            onClick={(e) => handleLinkClick(e, { name: "Home", href: "#home" })}
             className="flex flex-col group cursor-pointer"
           >
             <span
@@ -87,8 +121,8 @@ export default function Navbar() {
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
-                    href={link.href}
-                    onClick={(e) => handleLinkClick(e, link.href)}
+                    href={getLinkHref(link)}
+                    onClick={(e) => handleLinkClick(e, link)}
                     className={`font-sans text-xs tracking-wider uppercase transition-all duration-300 hover:text-[#C6A76A] relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#C6A76A] after:transition-all after:duration-300 hover:after:w-full ${
                       isScrolled ? "text-[#444444]" : "text-white/80"
                     }`}
@@ -100,8 +134,8 @@ export default function Navbar() {
             </ul>
 
             <a
-              href="#contact"
-              onClick={(e) => handleLinkClick(e, "#contact")}
+              href={pathname === "/portfolio" ? "/#contact" : "#contact"}
+              onClick={(e) => handleLinkClick(e, { name: "Contact", href: "#contact" })}
               className="inline-flex items-center justify-center px-6 py-2.5 rounded-full font-sans text-xs font-semibold tracking-wider uppercase bg-[#C6A76A] hover:bg-[#B59659] text-white transition-all duration-300 hover:shadow-lg hover:shadow-[#C6A76A]/20"
             >
               Book Now
@@ -140,8 +174,8 @@ export default function Navbar() {
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link.href)}
+                  href={getLinkHref(link)}
+                  onClick={(e) => handleLinkClick(e, link)}
                   className="font-serif text-3xl text-[#111111] hover:text-[#C6A76A] transition-colors py-2 block border-b border-[#EAEAEA]/40"
                 >
                   {link.name}
@@ -156,8 +190,8 @@ export default function Navbar() {
               className="space-y-6"
             >
               <a
-                href="#contact"
-                onClick={(e) => handleLinkClick(e, "#contact")}
+                href={pathname === "/portfolio" ? "/#contact" : "#contact"}
+                onClick={(e) => handleLinkClick(e, { name: "Contact", href: "#contact" })}
                 className="w-full inline-flex items-center justify-center px-6 py-4 rounded-full font-sans text-sm font-semibold tracking-widest uppercase bg-[#C6A76A] hover:bg-[#B59659] text-white transition-all"
               >
                 Book Your Special Date <ArrowRight className="ml-2 h-4 w-4" />

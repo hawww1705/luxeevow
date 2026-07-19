@@ -2,8 +2,11 @@
 
 import React from "react";
 import { Instagram, MessageCircle, ArrowUp } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
+  const pathname = usePathname();
+
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -11,9 +14,30 @@ export default function Footer() {
     });
   };
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const getLinkHref = (name: string, hash: string) => {
+    if (name === "Portfolio") {
+      return "/portfolio";
+    }
+    if (pathname === "/portfolio") {
+      if (name === "Home") return "/";
+      return `/${hash}`;
+    }
+    return hash;
+  };
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, name: string, hash: string) => {
+    if (pathname === "/portfolio" && name === "Portfolio") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (pathname === "/portfolio" || name === "Portfolio") {
+      return;
+    }
+
     e.preventDefault();
-    const targetElement = document.querySelector(href);
+    const targetElement = document.querySelector(hash);
     if (targetElement) {
       const offset = 80;
       const elementPosition = targetElement.getBoundingClientRect().top;
@@ -71,27 +95,27 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs font-sans">
               <li>
-                <a href="#home" onClick={(e) => handleLinkClick(e, "#home")} className="hover:text-white transition-colors">
+                <a href={getLinkHref("Home", "#home")} onClick={(e) => handleLinkClick(e, "Home", "#home")} className="hover:text-white transition-colors">
                   Home
                 </a>
               </li>
               <li>
-                <a href="#about" onClick={(e) => handleLinkClick(e, "#about")} className="hover:text-white transition-colors">
+                <a href={getLinkHref("About", "#about")} onClick={(e) => handleLinkClick(e, "About", "#about")} className="hover:text-white transition-colors">
                   About
                 </a>
               </li>
               <li>
-                <a href="#services" onClick={(e) => handleLinkClick(e, "#services")} className="hover:text-white transition-colors">
+                <a href={getLinkHref("Services", "#services")} onClick={(e) => handleLinkClick(e, "Services", "#services")} className="hover:text-white transition-colors">
                   Services
                 </a>
               </li>
               <li>
-                <a href="#portfolio" onClick={(e) => handleLinkClick(e, "#portfolio")} className="hover:text-white transition-colors">
+                <a href={getLinkHref("Portfolio", "#portfolio")} onClick={(e) => handleLinkClick(e, "Portfolio", "#portfolio")} className="hover:text-white transition-colors">
                   Portfolio
                 </a>
               </li>
               <li>
-                <a href="#process" onClick={(e) => handleLinkClick(e, "#process")} className="hover:text-white transition-colors">
+                <a href={getLinkHref("Process", "#process")} onClick={(e) => handleLinkClick(e, "Process", "#process")} className="hover:text-white transition-colors">
                   Creative Process
                 </a>
               </li>

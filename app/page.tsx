@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Services from "@/components/Services";
-import Portfolio from "@/components/Portfolio";
+import PortfolioTeaser from "@/components/PortfolioTeaser";
 import ReelsShowcase from "@/components/ReelsShowcase";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Process from "@/components/Process";
@@ -33,8 +33,8 @@ export default function Home() {
         {/* Services & Offerings Catalog with Modals */}
         <Services />
 
-        {/* Pinterest Masonry Filterable Portfolio Grid & Lightbox */}
-        <Portfolio />
+        {/* Pinterest Masonry Filterable Portfolio Grid Teaser */}
+        <PortfolioTeaser />
 
         {/* Reels Phone Preview Mockups */}
         <ReelsShowcase />
