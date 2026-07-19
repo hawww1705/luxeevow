@@ -7,6 +7,7 @@ import Portfolio from "@/components/Portfolio";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import WhatsAppBubble from "@/components/WhatsAppBubble";
 
 export default function PortfolioPage() {
   return (
@@ -78,6 +79,9 @@ export default function PortfolioPage() {
 
       {/* Footer */}
       <Footer />
+
+      {/* Floating WhatsApp Quick Chat Bubble */}
+      <WhatsAppBubble />
     </div>
   );
 }
