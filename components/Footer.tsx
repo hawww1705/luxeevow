@@ -100,23 +100,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href={getLinkHref("About", "#about")} onClick={(e) => handleLinkClick(e, "About", "#about")} className="hover:text-white transition-colors">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href={getLinkHref("Services", "#services")} onClick={(e) => handleLinkClick(e, "Services", "#services")} className="hover:text-white transition-colors">
-                  Services
-                </a>
-              </li>
-              <li>
                 <a href={getLinkHref("Portfolio", "#portfolio")} onClick={(e) => handleLinkClick(e, "Portfolio", "#portfolio")} className="hover:text-white transition-colors">
                   Portfolio
-                </a>
-              </li>
-              <li>
-                <a href={getLinkHref("Process", "#process")} onClick={(e) => handleLinkClick(e, "Process", "#process")} className="hover:text-white transition-colors">
-                  Creative Process
                 </a>
               </li>
             </ul>
